@@ -100,12 +100,13 @@ erDiagram
     }
 
     pagos {
-    id PK
-    empresa_id FK
-    turno_id FK
-    concepto
-    tipo
-    decimal monto
-    metodo
-    timestamptz fecha_pago
-}
+        id PK
+        empresa_id FK
+        turno_id FK
+        concepto
+        tipo
+        decimal monto
+        metodo
+        timestamptz fecha_pago
+    }
+´´´
