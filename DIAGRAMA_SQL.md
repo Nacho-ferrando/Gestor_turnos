@@ -20,6 +20,7 @@ erDiagram
     empresas ||--o{ empleados : agrupa
     empresas ||--o{ servicios : ofrece
     empresas ||--o{ turnos : registra
+    empresas ||--o{ pagos : registra
 
     usuarios ||--o| empleados : perfil_laboral
     usuarios ||--o{ empleados : habilita_creado_por
@@ -30,16 +31,17 @@ erDiagram
     empleados ||--o{ turnos : atiende
 
     servicios ||--o{ turnos : corresponde
+    turnos ||--o{ pagos : tiene
 
     empresas {
-        id PK
+        uuid id PK
         string nombre
         boolean activo
     }
 
     usuarios {
-        id PK
-        empresa_id FK
+        uuid id PK
+        uuid empresa_id FK
         string nombre
         string telefono
         string email
@@ -49,17 +51,17 @@ erDiagram
     }
 
     empleados {
-        id PK
-        usuario_id FK
-        empresa_id FK
+        uuid id PK
+        uuid usuario_id FK
+        uuid empresa_id FK
         string especialidad
         boolean habilitado
-        creado_por FK
+        uuid creado_por FK
     }
 
     servicios {
-        id PK
-        empresa_id FK
+        uuid id PK
+        uuid empresa_id FK
         string nombre
         int duracion_minutos
         decimal precio_actual
@@ -67,8 +69,8 @@ erDiagram
     }
 
     disponibilidad_semanal {
-        id PK
-        empleado_id FK
+        uuid id PK
+        uuid empleado_id FK
         int dia_semana
         time hora_inicio
         time hora_fin
@@ -76,8 +78,8 @@ erDiagram
     }
 
     excepcion_disponibilidad {
-        id PK
-        empleado_id FK
+        uuid id PK
+        uuid empleado_id FK
         date fecha
         time hora_inicio
         time hora_fin
@@ -86,11 +88,11 @@ erDiagram
     }
 
     turnos {
-        id PK
-        empresa_id FK
-        cliente_id FK
-        empleado_id FK
-        servicio_id FK
+        uuid id PK
+        uuid empresa_id FK
+        uuid cliente_id FK
+        uuid empleado_id FK
+        uuid servicio_id FK
         timestamptz inicio
         timestamptz fin
         string estado
@@ -100,13 +102,13 @@ erDiagram
     }
 
     pagos {
-        id PK
-        empresa_id FK
-        turno_id FK
-        concepto
-        tipo
+        uuid id PK
+        uuid empresa_id FK
+        uuid turno_id FK
+        string concepto
+        string tipo
         decimal monto
-        metodo
+        string metodo
         timestamptz fecha_pago
     }
-´´´
+```
